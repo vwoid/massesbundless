@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#100e10" />
+<meta name="theme-color" content="#0b1220" />
 <title>Jucarie T1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -285,9 +285,147 @@ h1 i {font-style:normal;font-weight:700;color:#98adc8}
 .model-top {justify-content:center;gap:0}
 .model-headrow {gap:8px}
 @media(max-width:620px){.nav{margin-right:0}.model-top{justify-content:center}.model-headrow{gap:8px}}
+
+/* Customs / Video call page */
+.type-switch {display:inline-flex;gap:4px;padding:4px;border:1px solid #36343e;border-radius:10px;background:#141419;margin-top:4px}
+.type-switch button {border:0;background:transparent;color:#a69ba5;padding:9px 16px;border-radius:7px;font-weight:600;font-size:12px}
+.type-switch button:hover {color:#e8ecf1}
+.type-switch button.active {background:#2c3440;color:#e8ecf1}
+.report-form select.input {appearance:none;-webkit-appearance:none;background:#141419 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398adc8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center;padding-right:34px;cursor:pointer}
+.report-form select.input option {background:#1d1d23;color:#f2f1f3}
+.report-form .cvc-cerinte {min-height:150px}
+.cvc-actions {display:flex;gap:8px;margin-top:24px}
+.cvc-actions .btn {flex:1;padding:15px}
+.cvc-actions .btn.primary {background:#262f3a;color:#fff;border-color:#262f3a}
+.cvc-actions .btn.primary:hover {background:#3e4d60;border-color:#3e4d60}
+.cvc-actions .btn.ghost {flex:0 0 auto;background:transparent;border-color:#3f4854}
+.paper-buttons {display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#page-customs .report-paper textarea {min-height:420px}
+@media(max-width:620px){.nav{gap:clamp(8px,2.6vw,20px)}#page-customs .report-paper textarea{min-height:280px}}
+@media(max-width:460px){.nav button svg{display:none}.nav button{font-size:10.5px}}
+
+/* Shift history */
+.hist-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.hist-stat{background:#111b2e;border:1px solid #24324d;border-radius:12px;padding:18px 20px;min-width:0}
+.hist-stat span{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#93a4bd;font-weight:600}
+.hist-stat strong{display:block;font-size:28px;letter-spacing:-.05em;font-weight:700;color:#eaf5ff;margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-stat small{display:block;color:#7f93ae;font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-card{background:#111b2e;border:1px solid #24324d;border-radius:14px;padding:22px 24px;margin-bottom:16px;position:relative}
+.hist-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.hist-card-head h2{font:700 18px/1.2 var(--sans);letter-spacing:-.03em;margin:0}
+.hist-card-head .hint{font-size:11px;color:#7f93ae}
+#hist-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.hist-tip{position:absolute;left:0;top:0;pointer-events:none;background:#0a1220;border:1px solid #2e4468;border-radius:8px;padding:8px 11px;font-size:11px;color:#a9c7e6;opacity:0;transition:opacity .12s;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px));z-index:5;box-shadow:0 10px 30px #0008}
+.hist-tip b{display:block;font-size:15px;color:#eaf5ff;letter-spacing:-.03em;margin-top:2px}
+.hist-tip.show{opacity:1}
+.hist-row{display:grid;grid-template-columns:170px 90px 130px minmax(0,1fr) 32px;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid #1f2d45}
+.hist-date strong{display:block;font-size:13px;color:#eaf5ff}.hist-date span{font-size:11px;color:#7f93ae}
+.hist-shift{font-size:12px;color:#a9c7e6;font-variant-numeric:tabular-nums}
+.hist-total{font-size:18px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#eaf5ff}
+.hist-total small{display:block;font-size:10.5px;font-weight:600;color:#7f93ae;letter-spacing:0;margin-top:2px}
+.hist-total small.hit{color:#cfe9ff}
+.hist-split{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#93a4bd;min-width:0}.hist-split b{color:#dcecfb;font-weight:600}
+.hist-split .cvc{color:#7f93ae;flex-basis:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-del{border:1px solid transparent;background:transparent;color:#63758f;border-radius:7px;width:30px;height:30px;padding:0;font-size:15px}
+.hist-del:hover{border-color:#2e4468;color:#ffc1c1;background:#1a1420}
+.hist-empty{padding:34px 10px;text-align:center;color:#7f93ae;font-size:13px;line-height:1.6}
+@media(max-width:850px){.hist-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hist-row{grid-template-columns:150px 80px 110px minmax(0,1fr) 32px}}
+@media(max-width:620px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.hist-stat{padding:15px}.hist-stat strong{font-size:22px}.hist-card{padding:17px}
+  .hist-row{grid-template-columns:minmax(0,1fr) auto 30px;row-gap:6px;column-gap:10px}
+  .hist-date{grid-column:1;grid-row:1}.hist-shift{grid-column:1;grid-row:2}.hist-total{grid-column:2;grid-row:1/3;text-align:right}.hist-del{grid-column:3;grid-row:1}.hist-split{grid-column:1/-1;grid-row:3}}
+
+/* ❄ Winter theme: night navy, frost and ice */
+:root{--bg:#0b1220;--ink:#eef4fb;--muted:#93a4bd;--rose:#9fd3ff;--ice:#9fd3ff;--frost:#dff1ff}
+html{color-scheme:dark}
+body{background:radial-gradient(1100px 560px at 12% -12%,rgba(110,170,255,.14),transparent 62%),radial-gradient(900px 520px at 92% -6%,rgba(150,230,255,.09),transparent 60%),radial-gradient(1200px 700px at 50% 120%,rgba(90,140,220,.10),transparent 60%),#0b1220;background-attachment:fixed;color:var(--ink)}
+::selection{background:#9fd3ff;color:#0b1220}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[role='button']:focus-visible{outline-color:#9fd3ff}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.main{position:relative;z-index:1}
+.topbar{background:rgba(10,17,30,.86);border-bottom-color:#1f2b42}
+.top-date{color:#a9c7e6}
+.top-clock strong{color:#e3f0fc}
+.snow-toggle{border:1px solid #2e4468;background:#13203a;color:#cfe9ff;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;font-size:14px;line-height:1;padding:0}
+.snow-toggle:hover{background:#1e3152}
+.snow-toggle.off{opacity:.45}
+.top-right{gap:12px}
+.nav button{color:#8396b0}
+.nav button:hover{color:#eaf5ff}
+.nav button.active{color:#eaf5ff;border-bottom-color:#9fd3ff}
+.overline{color:#9fc4e8}
+.overline::before{background:#7fb8ea}
+h1 i{color:#9fd3ff}
+.lead{color:#8fa1ba}
+.net-card{background:linear-gradient(150deg,#17263f,#0f1a2d 85%);border:1px solid #26385a;color:#f2f8ff}
+.net-card::after{display:block;content:'❄';font:400 170px/1 var(--sans);right:-6px;bottom:-46px;color:#cfe9ff;opacity:.07;letter-spacing:0}
+.hero-live{background:#1b2c47;color:#cfe9ff}
+.hero-live::before{background:#9fd3ff;box-shadow:0 0 8px #9fd3ff}
+.net-bottom{color:#8fa1ba;border-top-color:#26385a}
+.net-bottom b{color:#dcecfb}
+.goal-panel{background:linear-gradient(135deg,#1a2b48,#101a2c 82%);border-color:#2b4166}
+.goal-top span{color:#a9c7e6}
+.goal-top button{border-color:#3a557e;color:#cfe9ff;background:rgba(159,211,255,.06)}
+.goal-top button:hover{background:#2a4166;color:#fff}
+.goal-amount{color:#eaf5ff}
+.goal-details{color:#93a4bd}.goal-details strong{color:#dcecfb}
+.goal-foot{color:#7f93ae}
+.progress{background:#22324d}
+.progress>div{background:linear-gradient(90deg,#7fb8ea,#dff1ff);box-shadow:0 0 10px rgba(159,211,255,.5)}
+.section-note,.section-heading small{color:#7f93ae}
+.calculator-main{background:#0f1828;border-color:#22324d}
+.model-card{border-bottom-color:#1f2d45}
+.model-top{background:#121d31;border-right-color:#22324d;border-bottom-color:#22324d}
+.model-total{color:#b9dcff}
+.field label,.report-form .field label{color:#a7b6cb}
+.label-shortcut{color:#63758f}
+.input,.report-form .input{background:#0a1220;border-color:#26364f;color:#eef4fb}
+.input::placeholder,.report-form .input::placeholder{color:#5b6c86}
+.input:focus,.report-form .input:focus{border-color:#8cc4f0;box-shadow:0 0 0 3px rgba(140,196,240,.15)}
+.report-form select.input{background:#0a1220 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239fd3ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center}
+.report-form select.input option{background:#111b2e}
+.btn{background:#15223a;border-color:#2e4468;color:#dbe9f7}
+.btn:hover{background:#1e3152;border-color:#5d86bb;color:#fff}
+.btn.primary,.generate-row .btn,.cvc-actions .btn.primary{background:#9fd3ff;border-color:#9fd3ff;color:#0b1220}
+.btn.primary:hover,.generate-row .btn:hover,.cvc-actions .btn.primary:hover{background:#dff1ff;border-color:#dff1ff;color:#0b1220}
+.cvc-actions .btn.ghost,.calculator-end .clear-calculator-btn{background:transparent;border-color:#2e4468}
+.calculator-end p{color:#7f93ae}
+.breakdown-item{background:#111b2e;border-top-color:#2b4166}
+.breakdown-item span{color:#93a4bd}.breakdown-item strong{color:#dcecfb}
+.report-form{background:#111b2e;border-color:#24324d;color:#eef4fb}
+.report-form p{color:#8fa1ba}
+.shift-row button{background:#1a2a45;border-color:#2e4468;color:#dbe9f7}
+.shift-row button:hover{background:#24395c}
+.report-paper{background:#0f1828;border-color:#24324d}
+.paper-head{border-bottom-color:#1f2d45}
+.console-title{color:#a9c7e6}
+.console-title::before{background:#9fd3ff;box-shadow:0 0 8px #9fd3ff}
+.report-paper textarea{color:#e3edf8}
+.report-paper textarea::placeholder{color:#5b6c86}
+.copy-report-btn{background:#15223a;color:#cfe9ff}
+.model-tabs{border-bottom-color:#22324d}
+.model-tabs button{color:#8395ae}
+.model-tabs button:hover{color:#eaf5ff}
+.model-tabs button.active{border-color:#9fd3ff;color:#eaf5ff}
+.message-hint{color:#6c7f9b}.message-hint .hint-side{color:#93a4bd}
+.message-column{background:#111b2e;border-color:#24324d}
+.message-title{border-bottom-color:#22324d}
+.message-title .btn{background:#15223a;color:#cfe9ff;border-color:#2e4468}
+.count{color:#7489a6}
+.message-card{border-bottom-color:#1f2d45}
+.message-card:hover{background:#16243c}
+.message-card p{color:#e3edf8}
+.message-card .copy-hint{color:#7f93ae}
+.message-card:hover .copy-hint{color:#cfe9ff}
+.message-footer{border-top-color:#22324d;color:#6c7f9b}
+.type-switch{background:#0a1220;border-color:#24324d}
+.type-switch button{color:#8395ae}
+.type-switch button.active{background:#1e3152;color:#eaf5ff}
+.toast{background:#eaf5ff;color:#0b1220;border-color:#9fd3ff}
+.modal-box{background:#111b2e;border-color:#2e4468}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <header class="topbar">
   <div class="shell top-inner">
     <div class="top-date" id="header-date" aria-label="Current date">-- --- ----</div>
@@ -295,8 +433,10 @@ h1 i {font-style:normal;font-weight:700;color:#98adc8}
       <button class="active" data-page="calc" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 13h2m4 0h2m-8 4h2m4 0h2"/></svg>Calculator</button>
       <button data-page="report" type="button"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M16 3v5h4M8 13h8M8 17h5"/></svg>Final report</button>
       <button data-page="messages" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8 8.8 8.8 0 0 1-3.5-.8L3 21l1.8-6.5A8.6 8.6 0 0 1 4 12a8 8 0 0 1 8.5-8A8.4 8.4 0 0 1 21 12Z"/><path d="M8 12h8"/></svg>Messages</button>
+      <button data-page="customs" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg>Customs / VC</button>
+      <button data-page="history" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>History</button>
     </nav>
-    <div class="top-right"><div class="top-clock"><strong id="side-clock">--:--</strong></div><div class="top-net"><span>Net</span><strong id="grand-total">$0.00</strong></div></div>
+    <div class="top-right"><button type="button" class="snow-toggle" id="snow-toggle" onclick="toggleSnow()" title="Snow on/off" aria-label="Toggle snow">❄</button><div class="top-clock"><strong id="side-clock">--:--</strong></div><div class="top-net"><span>Net</span><strong id="grand-total">$0.00</strong></div></div>
   </div>
 </header>
 <main class="shell main">
@@ -330,13 +470,68 @@ h1 i {font-style:normal;font-weight:700;color:#98adc8}
   </section>
   <section class="page message-shell" id="page-messages">
     <div class="welcome"><div><div class="overline">Message library</div><h1>Mass &amp; <i>bundles.</i></h1><p class="lead">Pick a model, shuffle three, click any message to copy.</p></div></div>
-    <div class="model-tabs" role="group" aria-label="Choose a model">
+    <div class="model-tabs" id="message-tabs" role="group" aria-label="Choose a model">
       <button type="button" class="active" data-model="jessie"><span class="tab-title">Jessie</span></button>
       <button type="button" data-model="curvy"><span class="tab-title">Curvy</span></button>
       <button type="button" data-model="daisy"><span class="tab-title">Daisy</span></button>
     </div>
     <div class="message-hint"><span id="current-model-label">JESSIE / MESSAGE SELECTION</span><span class="hint-side">Click a message to copy</span></div>
     <div class="message-grid" id="message-content"></div>
+  </section>
+  <section class="page" id="page-customs">
+    <div class="welcome"><div><div class="overline">Customs &amp; video calls</div><h1>Customs <i>&amp; VC.</i></h1><p class="lead">Fill in the request, pick the account, copy the formatted text.</p></div></div>
+    <div class="model-tabs" id="cvc-model-tabs" role="group" aria-label="Choose a model">
+      <button type="button" data-cvc-model="jessie"><span class="tab-title">Jessie</span></button>
+      <button type="button" data-cvc-model="curvy"><span class="tab-title">Curvy</span></button>
+      <button type="button" data-cvc-model="daisy"><span class="tab-title">Daisy</span></button>
+    </div>
+    <div class="report-layout" style="margin-top:0">
+      <div class="report-form">
+        <h2 id="cvc-form-title">Custom details</h2>
+        <p>Choose the type, then fill out the fields. Empty fields stay empty in the text.</p>
+        <div class="type-switch" role="group" aria-label="Request type">
+          <button type="button" data-cvc-type="custom">Custom</button>
+          <button type="button" data-cvc-type="vc">Video call</button>
+        </div>
+        <div class="split">
+          <div class="field"><label for="cvc-name">Name</label><input class="input" id="cvc-name" placeholder="Fan name" /></div>
+          <div class="field"><label for="cvc-username">Username</label><input class="input" id="cvc-username" placeholder="@username" /></div>
+        </div>
+        <div class="split">
+          <div class="field"><label for="cvc-cont">Cont</label><select class="input" id="cvc-cont"></select></div>
+          <div class="field"><label for="cvc-chatter">Chatter</label><input class="input" id="cvc-chatter" placeholder="Your name" /></div>
+        </div>
+        <div class="split">
+          <div class="field" id="cvc-durata-field"><label for="cvc-durata">Durata</label><input class="input" id="cvc-durata" placeholder="e.g. 10 min" /></div>
+          <div class="field" id="cvc-snap-field"><label for="cvc-snap">Snap</label><input class="input" id="cvc-snap" placeholder="Snapchat" /></div>
+        </div>
+        <div class="split">
+          <div class="field"><label for="cvc-outfit">Outfit</label><input class="input" id="cvc-outfit" placeholder="Outfit" /></div>
+          <div class="field"><label for="cvc-machiaj">Machiaj</label><input class="input" id="cvc-machiaj" placeholder="Machiaj" /></div>
+        </div>
+        <div class="field"><label for="cvc-cerinte">Cerinte</label><textarea class="input cvc-cerinte" id="cvc-cerinte" rows="6" placeholder="What the fan asked for..."></textarea></div>
+        <div class="cvc-actions"><button class="btn primary" type="button" onclick="buildCvc()">Generate ↗</button><button class="btn ghost" type="button" onclick="clearCvc()">New</button></div>
+      </div>
+      <div class="report-paper"><div class="paper-head"><span class="console-title" id="cvc-output-title">Custom text</span><div class="paper-buttons"><button type="button" class="btn small copy-report-btn" onclick="addCvcToReport()">Add to report</button><button type="button" class="btn small copy-report-btn" onclick="copyCvc()">Copy ↗</button></div></div><textarea id="cvc-output" readonly placeholder="The formatted text will appear here."></textarea></div>
+    </div>
+  </section>
+  <section class="page" id="page-history">
+    <div class="welcome"><div><div class="overline">Shift history</div><h1>Your <i>history.</i></h1><p class="lead">Every final report you generate is saved here.</p></div></div>
+    <div class="hist-stats">
+      <div class="hist-stat"><span>Last 7 days</span><strong id="hist-week">$0.00</strong><small id="hist-week-sub">0 shifts</small></div>
+      <div class="hist-stat"><span>This month</span><strong id="hist-month">$0.00</strong><small id="hist-month-sub">0 shifts</small></div>
+      <div class="hist-stat"><span>Average shift</span><strong id="hist-avg">$0.00</strong><small id="hist-avg-sub">All time</small></div>
+      <div class="hist-stat"><span>Best shift</span><strong id="hist-best">$0.00</strong><small id="hist-best-sub">—</small></div>
+    </div>
+    <div class="hist-card" id="hist-chart-card">
+      <div class="hist-card-head"><h2 id="hist-chart-title">Recent shifts</h2><span class="hint">Dashed line = daily target · hover a bar for details</span></div>
+      <div id="hist-chart"></div>
+      <div class="hist-tip" id="hist-tip"></div>
+    </div>
+    <div class="hist-card">
+      <div class="hist-card-head"><h2>All shifts <span class="count" id="hist-count"></span></h2><button type="button" class="btn small" onclick="exportHistoryCsv()">Export CSV ↓</button></div>
+      <div id="hist-list"></div>
+    </div>
   </section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -598,11 +793,13 @@ const BASE_POOLS={
   daisy:{bundle:daisyBundlePool,mass:daisyMassPool}
 };
 const KEY='jucarieT1StateV3';
-const defaults={earnings:{},notes:{},inputs:{},shift:{time:SHIFTS[0],date:'',custom:'',fani:''},goal:200,recentShown:{},messageBatches:{},lastPage:'calc',messageTab:'jessie'};
+const ACCOUNT_GROUPS={jessie:MODELS.slice(0,3),curvy:MODELS.slice(3,5),daisy:MODELS.slice(5)};
+const CVC_FIELDS=['name','username','cont','chatter','durata','outfit','snap','machiaj','cerinte'];
+const defaults={earnings:{},notes:{},inputs:{},shift:{time:SHIFTS[0],date:'',custom:'',fani:''},goal:200,recentShown:{},messageBatches:{},lastPage:'calc',messageTab:'jessie',history:[],cvc:{type:'custom',model:'jessie',name:'',username:'',cont:'',chatter:'',durata:'',outfit:'',snap:'',machiaj:'',cerinte:''}};
 let state=loadState();
 let currentMessageTab=state.messageTab||'jessie';
 function activePoolKey(){return currentMessageTab}
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...raw,shift:{...defaults.shift,...(raw.shift||{})}}}catch{return structuredClone(defaults)}}
+function loadState(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...raw,shift:{...defaults.shift,...(raw.shift||{})},cvc:{...defaults.cvc,...(raw.cvc||{})}}}catch{return structuredClone(defaults)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function money(n){return '$'+Number(n||0).toFixed(2)}
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -611,8 +808,8 @@ function uid(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charC
 function parseTotal(text=''){let total=0;for(const line of text.split('\n')){const vals=(line.match(/\$(\d+(?:\.\d{1,2})?)/g)||[]).map(v=>+v.slice(1));if(vals.length>=2)total+=vals[vals.length-1]}return total}
 function totalNet(){return MODELS.reduce((s,n)=>s+(+state.earnings[n]||0),0)}
 function toast(msg){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1400)}
-function init(){state.shift.date=today();MODELS.forEach(n=>{state.earnings[n]??=0;state.notes[n]??='';state.inputs[n]??=''});renderModels();hydrateShift();bind();showPage(['calc','report','messages'].includes(state.lastPage)?state.lastPage:'calc');renderMessages();updateTotals();updateClock();setInterval(updateClock,30000);save()}
-function bind(){document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('.model-tabs button').forEach(b=>b.addEventListener('click',()=>{currentMessageTab=b.dataset.model;state.messageTab=currentMessageTab;save();renderMessages()}));['shift-time','shift-date','shift-custom','shift-fani'].forEach(id=>document.getElementById(id).addEventListener('input',saveShift))}
+function init(){state.shift.date=today();MODELS.forEach(n=>{state.earnings[n]??=0;state.notes[n]??='';state.inputs[n]??=''});renderModels();hydrateShift();bind();initCvc();showPage(['calc','report','messages','customs','history'].includes(state.lastPage)?state.lastPage:'calc');renderMessages();updateTotals();updateClock();setInterval(updateClock,30000);save()}
+function bind(){document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('#message-tabs button').forEach(b=>b.addEventListener('click',()=>{currentMessageTab=b.dataset.model;state.messageTab=currentMessageTab;save();renderMessages()}));['shift-time','shift-date','shift-custom','shift-fani'].forEach(id=>document.getElementById(id).addEventListener('input',saveShift))}
 function showPage(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
@@ -624,9 +821,10 @@ function showPage(page){
       state.shift.date=current;
     }
   }
+  if(page==='history')renderHistory();
   state.lastPage=page;
   window.scrollTo(0,0);
-  const names={calc:'Calculator',report:'Final report',messages:'Messages'};
+  const names={calc:'Calculator',report:'Final report',messages:'Messages',customs:'Customs / VC',history:'History'};
   document.getElementById('current-section').textContent=names[page]||'Calculator';
   save();
 }
@@ -679,7 +877,7 @@ function saveGoal(){state.goal=Math.max(0,Number(document.getElementById('goal-i
 function hydrateShift(){document.getElementById('shift-time').value=state.shift.time||SHIFTS[0];document.getElementById('shift-date').value=state.shift.date||today();document.getElementById('shift-custom').value=state.shift.custom||'';document.getElementById('shift-fani').value=state.shift.fani||''}
 function saveShift(){state.shift={time:document.getElementById('shift-time').value,date:document.getElementById('shift-date').value,custom:document.getElementById('shift-custom').value,fani:document.getElementById('shift-fani').value};save()}
 function cycleShift(){const now=document.getElementById('shift-time').value;const i=SHIFTS.indexOf(now);document.getElementById('shift-time').value=SHIFTS[(i+1+SHIFTS.length)%SHIFTS.length];saveShift()}
-function buildReport(){saveShift();let r='',grand=0;MODELS.forEach((n,i)=>{grand+=+state.earnings[n]||0;r+=`Model ${i+1}: ${n}\n`;if((state.notes[n]||'').trim())r+=state.notes[n].trim()+'\n';r+='---\n'});let date=state.shift.date||'';if(date){const[y,m,d]=date.split('-');date=`${d}/${m}/${y}`}r+=`Data: ${date}\nTura: ${state.shift.time}\nTotal net: ${money(grand)}\nCustom / VC: ${state.shift.custom}\nFani prioritari:\n${state.shift.fani}`;document.getElementById('output-report').value=r;toast('Report generated')}
+function buildReport(){saveShift();let r='',grand=0;MODELS.forEach((n,i)=>{grand+=+state.earnings[n]||0;r+=`Model ${i+1}: ${n}\n`;if((state.notes[n]||'').trim())r+=state.notes[n].trim()+'\n';r+='---\n'});let date=state.shift.date||'';if(date){const[y,m,d]=date.split('-');date=`${d}/${m}/${y}`}r+=`Data: ${date}\nTura: ${state.shift.time}\nTotal net: ${money(grand)}\nCustom / VC: ${state.shift.custom}\nFani prioritari:\n${state.shift.fani}`;document.getElementById('output-report').value=r;const updated=saveToHistory();toast(updated?'Report generated · history updated':'Report generated · saved to history')}
 function messagesFor(type){
   const key=activePoolKey();
   return (BASE_POOLS[key]?.[type]||[]).map((text,index)=>({id:uid(key+':'+type+':'+index+':'+text),text}));
@@ -688,7 +886,7 @@ function messageBatchKey(type){return activePoolKey()+':'+type}
 function renderMessages(){
   const page=document.getElementById('page-messages');
   page.style.setProperty('--model','var(--acid)');
-  document.querySelectorAll('.model-tabs button').forEach(b=>{
+  document.querySelectorAll('#message-tabs button').forEach(b=>{
     const active=b.dataset.model===currentMessageTab;
     b.classList.toggle('active',active);
     b.setAttribute('aria-pressed',active?'true':'false');
@@ -780,6 +978,214 @@ function clearCalculator(){
   },420);
 }
 
+/* Customs / Video call */
+function initCvc(){
+  document.querySelectorAll('#cvc-model-tabs button').forEach(b=>b.addEventListener('click',()=>{
+    state.cvc.model=b.dataset.cvcModel;state.cvc.cont='';save();renderCvc();
+  }));
+  document.querySelectorAll('[data-cvc-type]').forEach(b=>b.addEventListener('click',()=>{
+    state.cvc.type=b.dataset.cvcType;save();renderCvc();
+    if(document.getElementById('cvc-output').value)buildCvc(true);
+  }));
+  CVC_FIELDS.forEach(f=>{
+    const el=document.getElementById('cvc-'+f);
+    if(f!=='cont')el.value=state.cvc[f]||'';
+    const update=()=>{state.cvc[f]=el.value;save()};
+    el.addEventListener('input',update);
+    el.addEventListener('change',update);
+  });
+  renderCvc();
+}
+function renderCvc(){
+  const c=state.cvc;
+  if(!ACCOUNT_GROUPS[c.model])c.model='jessie';
+  if(c.type!=='vc')c.type='custom';
+  document.querySelectorAll('#cvc-model-tabs button').forEach(b=>{
+    const active=b.dataset.cvcModel===c.model;
+    b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');
+  });
+  document.querySelectorAll('[data-cvc-type]').forEach(b=>{
+    const active=b.dataset.cvcType===c.type;
+    b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const isVc=c.type==='vc';
+  document.getElementById('cvc-snap-field').hidden=!isVc;
+  document.getElementById('cvc-durata-field').style.gridColumn=isVc?'':'1 / -1';
+  document.getElementById('cvc-form-title').textContent=isVc?'Video call details':'Custom details';
+  document.getElementById('cvc-output-title').textContent=isVc?'Video call text':'Custom text';
+  const accounts=ACCOUNT_GROUPS[c.model];
+  if(!accounts.includes(c.cont))c.cont=accounts[0];
+  const sel=document.getElementById('cvc-cont');
+  sel.innerHTML=accounts.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');
+  sel.value=c.cont;
+  save();
+}
+function cvcHandle(u){u=(u||'').trim();if(!u)return '';return u.startsWith('@')?u:'@'+u}
+function buildCvc(silent){
+  const c=state.cvc, v=k=>(c[k]||'').trim();
+  const head=[v('name'),cvcHandle(c.username)].filter(Boolean).join(' ');
+  let lines;
+  if(c.type==='vc'){
+    lines=[`Videocall ${head}`.trim(),`Cont: ${v('cont')}`,`Chatter: ${v('chatter')}`,`Durata: ${v('durata')}`,`Outfit: ${v('outfit')}`,`Snap: ${v('snap')}`,`Machiaj: ${v('machiaj')}`,`Cerinte: ${v('cerinte')}`];
+  }else{
+    lines=[`Custom ${head}`.trim(),`Durata: ${v('durata')}`,`Cont: ${v('cont')}`,`Chatter: ${v('chatter')}`,`Outfit: ${v('outfit')}`,`Machiaj: ${v('machiaj')}`,`Cerinte: ${v('cerinte')}`];
+  }
+  document.getElementById('cvc-output').value=lines.join('\n');
+  if(!silent)toast(c.type==='vc'?'Video call text ready':'Custom text ready');
+}
+function copyCvc(){
+  buildCvc(true);
+  const text=document.getElementById('cvc-output').value;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast('Copied')).catch(()=>fallbackCopy(text));
+  }else fallbackCopy(text);
+}
+function addCvcToReport(){
+  const c=state.cvc;
+  const head=[(c.name||'').trim(),cvcHandle(c.username)].filter(Boolean).join(' ');
+  if(!head){toast('Add a name or username first');return}
+  let entry=(c.type==='vc'?'VC ':'Custom ')+head+' ('+c.cont+(c.durata.trim()?', '+c.durata.trim():'')+')';
+  const field=document.getElementById('shift-custom');
+  field.value=field.value.trim()?field.value.trim()+' | '+entry:entry;
+  saveShift();
+  toast('Added to final report');
+}
+function clearCvc(){
+  ['name','username','durata','outfit','snap','machiaj','cerinte'].forEach(f=>{state.cvc[f]='';document.getElementById('cvc-'+f).value=''});
+  document.getElementById('cvc-output').value='';
+  save();toast('Form cleared');
+}
+
+/* Shift history */
+function isoDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function fmtDate(iso,opts){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',opts)}
+function shiftShort(s){return String(s||'').replace(/:00/g,'').replace(/\s*-\s*/,'–')}
+function sortedHistory(){return [...(state.history||[])].sort((a,b)=>a.date.localeCompare(b.date)||SHIFTS.indexOf(a.shift)-SHIFTS.indexOf(b.shift))}
+function groupTotals(e){const o={};Object.entries(ACCOUNT_GROUPS).forEach(([g,accs])=>o[g]=accs.reduce((s,n)=>s+(+e.accounts?.[n]||0),0));return o}
+function saveToHistory(){
+  const s=state.shift;if(!s.date)return false;
+  const id=s.date+'|'+s.time, accounts={};
+  MODELS.forEach(n=>accounts[n]=+state.earnings[n]||0);
+  const entry={id,date:s.date,shift:s.time,total:totalNet(),accounts,goal:Number(state.goal)||0,custom:(s.custom||'').trim(),savedAt:Date.now()};
+  state.history??=[];
+  const i=state.history.findIndex(e=>e.id===id);
+  if(i>=0)state.history[i]=entry;else state.history.push(entry);
+  save();return i>=0;
+}
+function renderHistory(){
+  const all=sortedHistory(), now=new Date();
+  const weekStart=isoDate(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6)), month=isoDate(now).slice(0,7);
+  const week=all.filter(e=>e.date>=weekStart&&e.date<=isoDate(now)), mon=all.filter(e=>e.date.startsWith(month));
+  const sum=a=>a.reduce((s,e)=>s+e.total,0), plural=n=>n+(n===1?' shift':' shifts');
+  document.getElementById('hist-week').textContent=money(sum(week));
+  document.getElementById('hist-week-sub').textContent=plural(week.length);
+  document.getElementById('hist-month').textContent=money(sum(mon));
+  document.getElementById('hist-month-sub').textContent=plural(mon.length)+' · '+now.toLocaleDateString('en-GB',{month:'long'});
+  document.getElementById('hist-avg').textContent=money(all.length?sum(all)/all.length:0);
+  document.getElementById('hist-avg-sub').textContent=all.length?'Across '+plural(all.length):'All time';
+  const best=all.reduce((b,e)=>!b||e.total>b.total?e:b,null);
+  document.getElementById('hist-best').textContent=money(best?best.total:0);
+  document.getElementById('hist-best-sub').textContent=best?fmtDate(best.date,{day:'numeric',month:'short'})+' · '+shiftShort(best.shift):'—';
+  document.getElementById('hist-count').textContent=all.length?all.length+' saved':'';
+  const list=document.getElementById('hist-list');
+  if(!all.length){
+    list.innerHTML='<div class="hist-empty">No shifts saved yet.<br>Go to <b>Final report</b> and click <b>Generate final report</b> to save your first shift.</div>';
+  }else{
+    const names={jessie:'Jessie',curvy:'Curvy',daisy:'Daisy'};
+    list.innerHTML=[...all].reverse().map(e=>{
+      const g=groupTotals(e), pct=e.goal?Math.round(e.total/e.goal*100):null;
+      const goalTxt=pct===null?'No target':(pct>=100?'✓ '+pct+'% of target':pct+'% of target');
+      return `<div class="hist-row">
+        <div class="hist-date"><strong>${fmtDate(e.date,{weekday:'short',day:'numeric',month:'short'})}</strong><span>${fmtDate(e.date,{year:'numeric'})}</span></div>
+        <div class="hist-shift">${esc(e.shift)}</div>
+        <div class="hist-total">${money(e.total)}<small class="${pct>=100?'hit':''}">${goalTxt}</small></div>
+        <div class="hist-split">${Object.entries(g).map(([k,v])=>`<span>${names[k]} <b>${money(v)}</b></span>`).join('')}${e.custom?`<span class="cvc" title="${esc(e.custom)}">Custom / VC: ${esc(e.custom)}</span>`:''}</div>
+        <button type="button" class="hist-del" title="Delete this shift" aria-label="Delete shift" onclick="deleteHistory('${esc(e.id)}')">✕</button>
+      </div>`}).join('');
+  }
+  drawHistChart(all);
+}
+function niceMax(v){if(v<=0)return 100;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+function drawHistChart(all){
+  const box=document.getElementById('hist-chart'), tip=document.getElementById('hist-tip');
+  if(!box.offsetParent)return;
+  const W=Math.max(300,box.clientWidth), small=W<640, count=small?7:14, data=all.slice(-count);
+  document.getElementById('hist-chart-title').textContent='Last '+count+' shifts';
+  if(!data.length){box.innerHTML='<div class="hist-empty">Your chart will appear after your first saved shift.</div>';return}
+  const H=small?210:250, L=small?44:54, R=small?8:14, T=18, B=40, pw=W-L-R, ph=H-T-B;
+  const goal=Number(state.goal)||0, max=niceMax(Math.max(goal,...data.map(e=>e.total))*1.05);
+  const y=v=>T+ph-(v/max)*ph, band=pw/count, bw=Math.min(small?22:34,band*.62);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Earnings for the last ${data.length} shifts">`;
+  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${i?'#1c2940':'#2b3d5c'}" stroke-width="1"/><text x="${L-8}" y="${yy+3.5}" text-anchor="end" font-size="10" fill="#7f93ae">$${Math.round(v).toLocaleString('en-US')}</text>`}
+  data.forEach((e,i)=>{
+    const cx=L+band*i+band/2, x=cx-bw/2, top=y(e.total), h=T+ph-top, r=Math.min(4,h,bw/2);
+    if(h>0.5)s+=`<path class="hbar" data-i="${i}" d="M${x},${T+ph} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${T+ph} Z" fill="#9fd3ff"/>`;
+    s+=`<text x="${cx}" y="${H-B+16}" text-anchor="middle" font-size="10" fill="#a9c7e6">${fmtDate(e.date,{day:'numeric',month:'short'})}</text><text x="${cx}" y="${H-B+29}" text-anchor="middle" font-size="9" fill="#63758f">${shiftShort(e.shift)}</text>`;
+    s+=`<rect class="hhit" data-i="${i}" x="${L+band*i}" y="${T}" width="${band}" height="${ph+B}" fill="transparent"/>`;
+  });
+  if(goal>0){const gy=y(goal);s+=`<line x1="${L}" x2="${W-R}" y1="${gy}" y2="${gy}" stroke="#dff1ff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 5" pointer-events="none"/><text x="${L+6}" y="${gy-7}" text-anchor="start" font-size="10" font-weight="600" fill="#cfe9ff" stroke="#111b2e" stroke-width="4" stroke-linejoin="round" paint-order="stroke" pointer-events="none">Target ${money(goal)}</text>`}
+  s+='</svg>';box.innerHTML=s;
+  const card=document.getElementById('hist-chart-card'), bars=box.querySelectorAll('.hbar');
+  box.querySelectorAll('.hhit').forEach(hit=>{
+    const i=+hit.dataset.i, e=data[i];
+    hit.addEventListener('mouseenter',()=>{
+      bars.forEach(b=>b.setAttribute('fill',+b.dataset.i===i?'#dff1ff':'#9fd3ff'));
+      const cr=card.getBoundingClientRect(), sr=box.querySelector('svg').getBoundingClientRect(), sc=sr.width/W;
+      const pct=e.goal?Math.round(e.total/e.goal*100)+'% of target':'';
+      tip.innerHTML=`${fmtDate(e.date,{weekday:'short',day:'numeric',month:'short'})} · ${esc(e.shift)}<b>${money(e.total)}</b>${pct}`;
+      let left=sr.left-cr.left+(L+band*i+band/2)*sc; left=Math.max(80,Math.min(cr.width-80,left));
+      tip.style.left=left+'px';tip.style.top=(sr.top-cr.top+y(e.total)*sc)+'px';tip.classList.add('show');
+    });
+    hit.addEventListener('mouseleave',()=>{tip.classList.remove('show');bars.forEach(b=>b.setAttribute('fill','#9fd3ff'))});
+  });
+}
+function deleteHistory(id){
+  if(!confirm('Delete this shift from your history?'))return;
+  state.history=(state.history||[]).filter(e=>e.id!==id);save();renderHistory();toast('Shift deleted');
+}
+function exportHistoryCsv(){
+  const all=sortedHistory();if(!all.length){toast('No shifts to export yet');return}
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Date','Shift','Total net','Target',...MODELS,'Custom / VC'].map(q).join(',')];
+  all.forEach(e=>rows.push([e.date,e.shift,e.total.toFixed(2),(e.goal||0).toFixed(2),...MODELS.map(n=>(+e.accounts?.[n]||0).toFixed(2)),e.custom].map(q).join(',')));
+  const blob=new Blob(['﻿'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shift-history-'+today()+'.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSV exported');
+}
+window.addEventListener('resize',()=>{clearTimeout(window._hr);window._hr=setTimeout(()=>{if(state.lastPage==='history')drawHistChart(sortedHistory())},150)});
+
+/* ❄ Snowfall */
+const snow={flakes:[],raf:0,ctx:null,w:0,h:0,dpr:1};
+function snowResize(){
+  const c=document.getElementById('snow');snow.dpr=Math.min(window.devicePixelRatio||1,2);
+  snow.w=innerWidth;snow.h=innerHeight;c.width=snow.w*snow.dpr;c.height=snow.h*snow.dpr;
+  snow.ctx=c.getContext('2d');snow.ctx.setTransform(snow.dpr,0,0,snow.dpr,0,0);
+  const n=Math.min(140,Math.round(snow.w*snow.h/11000));
+  while(snow.flakes.length<n)snow.flakes.push(newFlake(true));
+  snow.flakes.length=n;
+}
+function newFlake(anywhere){const r=Math.random()*1.9+.6;return{x:Math.random()*snow.w,y:anywhere?Math.random()*snow.h:-5,r,vy:r*.32+.18,sway:Math.random()*Math.PI*2,sw:Math.random()*.012+.004,a:Math.random()*.5+.35}}
+function snowFrame(){
+  const ctx=snow.ctx;ctx.clearRect(0,0,snow.w,snow.h);
+  for(const f of snow.flakes){
+    f.y+=f.vy;f.sway+=f.sw;f.x+=Math.sin(f.sway)*.35;
+    if(f.y>snow.h+5||f.x<-10||f.x>snow.w+10)Object.assign(f,newFlake(false));
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=`rgba(225,240,255,${f.a})`;ctx.fill();
+  }
+  snow.raf=requestAnimationFrame(snowFrame);
+}
+function snowOn(){return state.snow!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
+function applySnow(){
+  cancelAnimationFrame(snow.raf);snow.raf=0;
+  const c=document.getElementById('snow');
+  document.getElementById('snow-toggle').classList.toggle('off',state.snow===false);
+  if(!snowOn()||document.hidden){c.style.display=state.snow===false?'none':'';if(snow.ctx)snow.ctx.clearRect(0,0,snow.w,snow.h);return}
+  c.style.display='';if(!snow.ctx)snowResize();snowFrame();
+}
+function toggleSnow(){state.snow=state.snow===false;save();applySnow();toast(state.snow?'Snow on ❄':'Snow off')}
+window.addEventListener('resize',()=>{if(snow.ctx)snowResize()});
+document.addEventListener('visibilitychange',applySnow);
+window.addEventListener('load',applySnow);
 
 window.addEventListener('load',init);
 
