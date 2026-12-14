@@ -683,7 +683,9 @@ tr:last-child td{border-bottom:0}
       <div class="set-top">
       <div class="settings appearance"><section class="set-sec"><h3>Reminder</h3><p>Reminds you to send mass messages or bundles.</p>
         <label class="set-check"><input type="checkbox" id="mt-on"> Remind me</label>
-        <label class="mt-row">Every <select class="set-inp" id="mt-every" style="width:auto"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 min</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select></label></section></div>
+        <label class="mt-row">Every <select class="set-inp" id="mt-every" style="width:auto"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 min</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select></label>
+        <label class="set-check" style="margin-top:10px"><input type="checkbox" id="mt-snd"> Soft sound when it’s time</label>
+        <div class="mt-row">Sound <select class="set-inp" id="mt-snd-type" style="width:auto"><option value="chime">Chime</option><option value="bell">Bell</option><option value="bubble">Bubble</option></select><button class="btn sm" type="button" id="mt-snd-test">▶ Test</button></div></section></div>
       <div class="settings appearance"><section class="set-sec"><h3>Appearance</h3><p>Pick the look you like.</p><div class="seg" id="set-theme"><button type="button" data-th="winter" class="season-name">❄ Winter</button><button type="button" data-th="dark">☾ Dark</button><button type="button" data-th="light">Light</button></div>
         <label class="mt-row" style="margin-top:12px">Season <select class="set-inp" id="set-season" style="width:auto"><option value="auto">Auto (changes with the month)</option><option value="winter">Winter — icy</option><option value="spring">Spring — blossom</option><option value="summer">Summer — ocean night</option><option value="autumn">Autumn — cozy</option></select></label>
         <label class="set-check" style="margin-top:10px"><input type="checkbox" id="set-snow"> Falling decorations (snow, petals, leaves…)</label>
@@ -1166,9 +1168,20 @@ function checkMass(){
   $('#mm-left').textContent=due?'Now!':fmtLeft(left);$('#mm-sub').textContent=due?'time to send a '+what:'until the next '+what;
   $('#mm-bar').style.width=Math.min(100,el/every*100)+'%';
   card.classList.toggle('due',due);$('#mass-due').hidden=!due;
-  if(due&&t.notified!==t.last){t.notified=t.last;save();toast(isB?'Time to send a bundle!':'Time for a mass message!')}
+  if(due&&t.notified!==t.last){t.notified=t.last;save();massSound();toast(isB?'Time to send a bundle!':'Time for a mass message!')}
   setTitleBlink(due&&document.hidden);
 }
+/* gentle sounds (made in the browser, no files) */
+let _actx=null;
+function actx(){try{if(!_actx)_actx=new (window.AudioContext||window.webkitAudioContext)();if(_actx.state==='suspended')_actx.resume();return _actx}catch(e){return null}}
+function tone(c,out,f,t0,dur,vol,type='sine',f2){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur*.6);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.025);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.05)}
+function playSound(kind){
+  const c=actx();if(!c)return;const t=c.currentTime+.03,out=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;out.gain.value=.55;out.connect(lp);lp.connect(c.destination);
+  if(kind==='bell'){tone(c,out,880,t,2.2,.16);tone(c,out,1760,t,1.4,.04);tone(c,out,2640,t,.9,.02)}
+  else if(kind==='bubble'){tone(c,out,420,t,.22,.16,'sine',900);tone(c,out,520,t+.2,.24,.14,'sine',1100);tone(c,out,640,t+.4,.28,.12,'sine',1300)}
+  else{[784,1047,1319].forEach((f,i)=>{tone(c,out,f,t+i*.16,1.3,.11);tone(c,out,f*2,t+i*.16,.6,.02)})}
+}
+function massSound(){const t=mt();if(t.sound!==false)playSound(t.soundType||'chime')}
 function massSent(){const t=mt();t.last=Date.now();t.notified=0;save();checkMass();toast('Nice! Next reminder in '+fmtLeft((+t.every||120)*60000))}
 function massSnooze(){const t=mt();t.last=Date.now()-((+t.every||120)-10)*60000;t.notified=t.last;save();checkMass();toast('Okay — reminding you in 10 min')}
 let massPicks={},massDone={};
@@ -1187,7 +1200,7 @@ function renderMassPick(swapId){
     massDone[mid]=true;b.classList.add('ok');b.textContent='✓ Copied';r.classList.add('done');
   }));
 }
-function renderMassSettings(){const t=mt(),on=$('#mt-on'),ev=$('#mt-every');if(!on)return;on.checked=!!t.on;ev.value=String(t.every)}
+function renderMassSettings(){const t=mt(),on=$('#mt-on'),ev=$('#mt-every');if(!on)return;on.checked=!!t.on;ev.value=String(t.every);$('#mt-snd').checked=t.sound!==false;$('#mt-snd-type').value=t.soundType||'chime'}
 function setMassType(ty){const t=mt();if(t.type===ty)return;t.type=ty;save();checkMass();if($('#mass-modal').classList.contains('on')){massPicks={};massDone={};renderMassPick()}}
 function setMassEvery(v){const t=mt();t.every=+v;save();checkMass();renderMassSettings();toast('Reminder '+$('#mm-every-sel').selectedOptions[0].textContent)}
 /* end-of-shift heads-up (15 min before the end) */
@@ -1485,6 +1498,10 @@ function init(){
   applyTheme();
   $('#clear-all').onclick=clearAll;
   $('#goal-sel').onchange=e=>{state.goal=+e.target.value;save();updateShift();toast('Daily target: $'+state.goal);if(page==='settings')renderSettings()};
+  $('#mt-snd').onchange=e=>{const t=mt();t.sound=e.target.checked;save();if(t.sound)massSound()};
+  $('#mt-snd-type').onchange=e=>{const t=mt();t.soundType=e.target.value;save();playSound(t.soundType)};
+  $('#mt-snd-test').onclick=()=>playSound(mt().soundType||'chime');
+  document.addEventListener('pointerdown',()=>actx(),{once:true});document.addEventListener('keydown',()=>actx(),{once:true});
   $('#mt-on').onchange=e=>{const t=mt();t.on=e.target.checked;if(t.on)t.last=Date.now();save();checkMass();toast(t.on?'Mass message timer on':'Mass message timer off')};
   $('#mt-every').onchange=e=>{const t=mt();t.every=+e.target.value;save();checkMass()};
   $('#mm-every-sel').onchange=e=>setMassEvery(e.target.value);
