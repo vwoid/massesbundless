@@ -573,6 +573,23 @@ tr:last-child td{border-bottom:0}
 [data-mode="dark"]:not([data-hol]) .bar i:not(.hit),[data-mode="dark"]:not([data-hol]) .mass-card:not(.due) .bar i{background:linear-gradient(90deg,var(--g2),var(--g1))}
 [data-mode="dark"]:not([data-hol]) .sum,[data-mode="dark"]:not([data-hol]) .kpi:first-child{background:linear-gradient(150deg,#1c1c20,#121214)}
 [data-mode="dark"]:not([data-hol]) .mass-due{border-color:rgba(255,255,255,.18)!important;background:linear-gradient(90deg,#1c1c20,#121214)!important}
+/* target reached & calendar use the theme colour */
+.bar i.hit,.mini i.hit{background:var(--blue)!important}
+.dshift .goal.hit,.pct.hit{color:var(--blue)}
+.day.has{background:color-mix(in srgb,var(--blue) calc(var(--lv)*1%),var(--side))}
+.day.hi,.day.hi .n{color:var(--on-blue)}
+.day.hol.has .hl{color:var(--on-blue)}
+/* history edit */
+.dshift .top .dact{display:flex;align-items:center;gap:8px}
+.dshift .ed{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;font-size:11.5px;font-weight:800;padding:2px 10px;height:24px}
+.dshift .ed:hover{border-color:var(--blue);color:var(--blue)}
+.day-add{border:1.5px dashed var(--line2);background:transparent;color:var(--muted);border-radius:14px;font-weight:800;font-size:13px;padding:10px 14px;align-self:stretch;min-width:150px}
+.day-add:hover{border-color:var(--blue);color:var(--blue)}
+.he-accts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:4px}
+.he-model{grid-column:1/-1;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;display:flex;align-items:center;gap:6px}
+.he-accts label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2);font-weight:700}
+.he-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:800}
+.he-total b{font-size:20px;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -653,7 +670,7 @@ tr:last-child td{border-bottom:0}
       <div class="cal-layout">
         <div class="panel"><div class="cal-head"><button class="icon-btn" type="button" onclick="moveMonth(-1)" aria-label="Previous month">‹</button><h2 id="cal-title">—</h2><button class="icon-btn" type="button" onclick="moveMonth(1)" aria-label="Next month">›</button></div>
           <div class="cal-body"><div class="cal-dow"><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div><div>Su</div></div><div class="cal-grid" id="cal-grid"></div>
-          <div class="cal-legend">Less <i style="background:var(--side)"></i><i style="background:color-mix(in srgb,var(--green) 30%,var(--side))"></i><i style="background:color-mix(in srgb,var(--green) 60%,var(--side))"></i><i style="background:var(--green)"></i> More · ★ target reached</div><div class="cal-hols" id="cal-hols"></div></div></div>
+          <div class="cal-legend">Less <i style="background:var(--side)"></i><i style="background:color-mix(in srgb,var(--blue) 30%,var(--side))"></i><i style="background:color-mix(in srgb,var(--blue) 60%,var(--side))"></i><i style="background:var(--blue)"></i> More · ★ target reached</div><div class="cal-hols" id="cal-hols"></div></div></div>
         <div class="panel day-panel"><div class="panel-body" id="day-panel"></div></div>
         <div class="panel list-panel"><div class="panel-head"><h2>All shifts<span class="sub" id="h-count"></span></h2></div><div class="list-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M9 15l2 2 4-4"/></svg><b>No shifts saved yet</b><span>When you finish a shift and click <strong>Copy report &amp; save</strong>, it shows up here and on the calendar.</span></div><div class="hist-wrap"><table class="hist-table"><thead id="h-head"></thead><tbody id="h-body"></tbody></table></div></div>
       </div>
@@ -725,6 +742,20 @@ tr:last-child td{border-bottom:0}
   <div class="dialog-head"><h3 id="mp-title">Mass messages to send</h3><div class="seg mm-type" id="mp-type" style="margin-left:auto;margin-right:8px"><button type="button" data-mt="mass">Mass messages</button><button type="button" data-mt="bundle">Bundles</button></div><button class="icon-btn" type="button" onclick="closeModal('mass-modal')" aria-label="Close">✕</button></div>
   <div class="dialog-body" id="mp-body"></div>
   <div class="dialog-foot"><span class="mp-hint">Messages you already used today are skipped.</span><button class="btn primary" type="button" onclick="massSent();closeModal('mass-modal')">✓ All sent — restart timer</button></div>
+</div></div>
+<div class="modal" id="he-modal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="he-title">
+  <div class="dialog-head"><h3 id="he-title">Edit shift</h3><button class="icon-btn" type="button" onclick="closeModal('he-modal')" aria-label="Close">✕</button></div>
+  <div class="dialog-body">
+    <div class="form">
+      <label>Date<input class="inp" type="date" id="he-date"></label>
+      <label>Shift<select class="inp" id="he-shift"></select></label>
+      <label>Target ($)<input class="inp" id="he-goal" inputmode="decimal"></label>
+      <label>Custom / VC<input class="inp" id="he-custom" placeholder="optional"></label>
+    </div>
+    <div class="he-accts" id="he-accts"></div>
+    <div class="he-total"><span>Total</span><b class="tnum" id="he-total">$0.00</b></div>
+  </div>
+  <div class="dialog-foot"><button class="btn ghost left" type="button" id="he-del" style="color:var(--red)">Delete</button><button class="btn" type="button" onclick="closeModal('he-modal')">Cancel</button><button class="btn primary" type="button" onclick="saveHistEdit()">Save</button></div>
 </div></div>
 <div class="modal" id="confirm-modal"><div class="dialog confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-title">
   <div class="dialog-body" style="padding:20px 20px 6px"><div class="cf-ic">🧹</div><h3 id="cf-title">Are you sure?</h3><p id="cf-text"></p><p id="cf-warn" class="cf-warn" hidden></p></div>
@@ -1032,7 +1063,7 @@ function updateShift(){
   $('#sum-bar').style.width=Math.min(100,pct)+'%';$('#sum-bar').classList.toggle('hit',pct>=100);
   $('#sum-pct').textContent=Math.round(pct)+'%';
   renderGoalSel();
-  $('#sum-goal').innerHTML=goal?(net>=goal?`<span style="color:var(--green);font-weight:600">✓ Target reached</span><b>+${money(net-goal)}</b>`:`<span>${money(goal-net)} to go</span><b class="tnum">${Math.round(pct)}%</b>`):'<span>No daily target set</span>';
+  $('#sum-goal').innerHTML=goal?(net>=goal?`<span style="color:var(--blue);font-weight:700">✓ Target reached</span><b>+${money(net-goal)}</b>`:`<span>${money(goal-net)} to go</span><b class="tnum">${Math.round(pct)}%</b>`):'<span>No daily target set</span>';
   const hit=goal>0&&net>=goal;if(hit&&wasHit===false){toast('Daily target reached ✓');bumpEl(sn)}wasHit=hit;
   renderSide();
 }
@@ -1282,11 +1313,47 @@ function renderDayPanel(){
   const p=$('#day-panel');
   const hol=holidayOn(selDay);
   p.innerHTML=`<h3>${fmtDate(selDay,{weekday:'long',day:'numeric',month:'long'})}${hol?`<span class="hol-pill">${esc(hol.name)}</span>`:''}</h3><p>${es.length?`${es.length} shift${es.length===1?'':'s'} · ${money(tot)}`:'No shifts saved on this day.'}</p>`+
-    es.map(e=>{const pct=e.goal?Math.round(e.total/e.goal*100):null;return `<div class="dshift"><div class="top"><span>${esc(e.shift)}</span><b class="tnum">${money(e.total)}</b></div>
+    es.map(e=>{const pct=e.goal?Math.round(e.total/e.goal*100):null;return `<div class="dshift"><div class="top"><span>${esc(e.shift)}</span><span class="dact"><b class="tnum">${money(e.total)}</b><button type="button" class="ed" data-edit="${esc(e.id)}">Edit</button></span></div>
       ${pct!==null?`<div class="goal ${pct>=100?'hit':''}">${pct>=100?'★ ':''}${pct}% of the ${money0(e.goal)} target</div>`:''}
       <div class="chips">${state.models.map((m,i)=>`<span class="dchip"><span class="dot" style="--mc:${MC(i)}"></span>${esc(m.name)} ${money(entryModel(e,m))}</span>`).join('')}</div>
-      ${e.custom?`<div class="cvc">Custom / VC: ${esc(e.custom)}</div>`:''}</div>`}).join('');
+      ${e.custom?`<div class="cvc">Custom / VC: ${esc(e.custom)}</div>`:''}</div>`}).join('')+
+    (es.length<state.shifts.length?`<button type="button" class="day-add" id="day-add">+ Add shift for this day</button>`:'');
+  $$('#day-panel [data-edit]').forEach(b=>b.onclick=()=>openHistEdit(b.dataset.edit));
+  {const a=$('#day-add');if(a)a.onclick=()=>openHistEdit(null,selDay)}
   p.style.animation='none';void p.offsetWidth;p.style.animation='fade .25s ease';
+}
+/* edit / add a saved shift */
+let heId=null;
+function openHistEdit(id,date){
+  const e=id?state.history.find(x=>x.id===id):null;heId=e?e.id:null;
+  const used=new Set(state.history.filter(x=>x.date===(e?e.date:date)&&x!==e).map(x=>x.shift));
+  $('#he-title').textContent=e?'Edit shift':'Add a shift';
+  $('#he-date').value=e?e.date:date;
+  const opts=[...new Set([...state.shifts,...(e?[e.shift]:[])])];
+  $('#he-shift').innerHTML=opts.map(s=>`<option ${used.has(s)?'disabled':''}>${esc(s)}</option>`).join('');
+  $('#he-shift').value=e?e.shift:(opts.find(s=>!used.has(s))||opts[0]);
+  $('#he-goal').value=e?(e.goal||''):(state.goal||'');
+  $('#he-custom').value=e?(e.custom||''):'';
+  const acc=e?(e.accounts||{}):{},hasAcc=Object.keys(acc).length>0;
+  $('#he-accts').innerHTML=state.models.map((m,mi)=>`<div class="he-model"><span class="dot" style="--mc:${MC(mi)}"></span>${esc(m.name)}</div>`+m.accounts.map((a,ai)=>{
+    let v=hasAcc?acc[a.name]:(e&&ai===0?entryModel(e,m):'');v=(v===undefined||v===null||v==='')?'':(+v).toFixed(2);
+    return `<label>${esc(a.name)}<input class="inp tnum" data-acc="${esc(a.name)}" inputmode="decimal" placeholder="0.00" value="${v==='0.00'&&!e?'':v}"></label>`}).join('')).join('');
+  $$('#he-accts input').forEach(i=>i.oninput=heTotal);heTotal();
+  $('#he-del').hidden=!e;$('#he-del').onclick=()=>{closeModal('he-modal');if(deleteHistoryEntry(heId)){renderHistory();renderSide()}};
+  openModal('he-modal');setTimeout(()=>$('#he-accts input')?.focus(),50);
+}
+function heNum(v){v=String(v||'').replace(/[$\s]/g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)?n:0}
+function heTotal(){const t=$$('#he-accts input').reduce((s,i)=>s+heNum(i.value),0);$('#he-total').textContent=money(t);return t}
+function saveHistEdit(){
+  const date=$('#he-date').value,shift=$('#he-shift').value;if(!date){toast('Pick a date');return}
+  const id=date+'|'+shift,clash=state.history.find(x=>x.id===id&&x.id!==heId);
+  if(clash){toast('There is already a '+shift+' shift on that day');return}
+  const old=heId?state.history.find(x=>x.id===heId):null,accounts={...(old&&old.accounts||{})};
+  $$('#he-accts input').forEach(i=>accounts[i.dataset.acc]=Math.round(heNum(i.value)*100)/100);
+  const groups=groupsFrom(accounts,state.models),total=Math.round(Object.values(groups).reduce((s,v)=>s+v,0)*100)/100;
+  const entry={...(old||{}),id,date,shift,accounts,groups,total,goal:heNum($('#he-goal').value),custom:$('#he-custom').value.trim(),savedAt:old?old.savedAt:Date.now(),edited:Date.now()};
+  state.history=state.history.filter(x=>x.id!==heId);state.history.push(entry);save();
+  closeModal('he-modal');selDay=date;calMonth=date.slice(0,7);renderHistory();renderSide();toast(old?'Shift updated':'Shift added');
 }
 function markRows(){$$('#h-body tr[data-date]').forEach(tr=>tr.classList.toggle('sel',tr.dataset.date===selDay))}
 
